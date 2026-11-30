@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'profile.dart';
+import 'package:kasirku51/pages/utama.dart';
 import 'register.dart';
 
 class LoginPage extends StatefulWidget {
@@ -105,7 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const ProfilePage(),
+                          builder: (_) => const MainPage(),
                         ),
                       );
                     }
@@ -123,11 +123,11 @@ class _LoginPageState extends State<LoginPage> {
                         text: 'Daftar',
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            Navigator.push(
+                            Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => RegisterPage(),
-                              ),
+                                builder: (_) => RegisterPage()
+                              ), (_) => false,
                             );
                           },
                         style: const TextStyle(
